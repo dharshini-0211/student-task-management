@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple, professional student task manager to organize assignments and study plans." />
+  <title>StudyFlow — Student Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="StudyFlow home"><span class="brand-mark">S</span><span>StudyFlow</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><span class="nav-icon">▦</span> Overview</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon">✓</span> My Tasks</a>
+      </nav>
+      <div class="sidebar-note"><div class="note-icon">✦</div><strong>Small steps add up.</strong><p>Stay consistent and make progress every day.</p></div>
+      <div class="profile"><div class="avatar">ST</div><div><strong>Student Workspace</strong><span>Personal account</span></div></div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar"><div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Good day, Student <span>✦</span></h1><p class="subheading">Plan your work. Focus on what matters. Get things done.</p></div><div class="today-chip"><span class="calendar-icon">▣</span><span id="todayDate"></span></div></header>
+
+      <section class="stats-grid" aria-label="Task summary">
+        <article class="stat-card"><div class="stat-top"><span>Total tasks</span><span class="stat-icon purple">▤</span></div><strong id="totalCount">0</strong><small>Tasks in your workspace</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Pending</span><span class="stat-icon orange">◷</span></div><strong id="pendingCount">0</strong><small>Waiting to be completed</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Completed</span><span class="stat-icon green">✓</span></div><strong id="completedCount">0</strong><small>Great work so far</small></article>
+        <article class="stat-card progress-card"><div class="stat-top"><span>Progress</span><span class="stat-icon blue">↗</span></div><strong id="progressPercent">0%</strong><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><small id="progressCaption">Your progress starts here</small></article>
+      </section>
+
+      <section class="task-section" id="tasks">
+        <div class="section-heading"><div><p class="eyebrow">STAY ON TRACK</p><h2>My tasks</h2><p class="section-subtitle">Keep your assignments and study plans organized.</p></div><button class="primary-btn" id="addTaskBtn" type="button"><span>＋</span> Add new task</button></div>
+        <div class="toolbar"><label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your tasks..." aria-label="Search tasks"></label><div class="filter-group" role="group" aria-label="Filter tasks"><button class="filter-btn selected" data-filter="all">All tasks</button><button class="filter-btn" data-filter="pending">Pending</button><button class="filter-btn" data-filter="completed">Completed</button></div></div>
+        <div class="task-list" id="taskList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden><div class="empty-art">✓</div><h3>No tasks found</h3><p>Add a new task or try changing your search or filter.</p><button class="text-btn" id="emptyAddBtn" type="button">＋ Create your first task</button></div>
+      </section>
+      <footer>StudyFlow <span>•</span> Built to make student life more organized.</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="modalTitle">Create a task</h2></div><button class="close-btn" id="closeModalBtn" type="button" aria-label="Close">×</button></div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label class="field-label" for="taskTitle">Task title <span>*</span></label><input class="form-control" id="taskTitle" maxlength="80" placeholder="e.g. Complete database assignment" required>
+        <label class="field-label" for="taskDescription">Description</label><textarea class="form-control" id="taskDescription" rows="3" maxlength="240" placeholder="Add a few details about this task..."></textarea>
+        <div class="form-row"><div><label class="field-label" for="taskSubject">Subject</label><input class="form-control" id="taskSubject" maxlength="40" placeholder="e.g. Java"></div><div><label class="field-label" for="taskDueDate">Due date <span>*</span></label><input class="form-control" id="taskDueDate" type="date" required></div></div>
+        <div class="modal-actions"><button class="secondary-btn" id="cancelBtn" type="button">Cancel</button><button class="primary-btn" type="submit" id="saveTaskBtn">Save task</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
